@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8be1e0004fbda62902f8345c2683c98dac9a6e01bcd91bf3d053eae347263b41",
-      "source": {
-        "revision": "0af6c7659491e3bb9251aa38eacf23e8da73b0bf",
-        "path": "README.md",
-        "sha256": "25547de3caa285ce15de1e351acd260383501c249f91dd7fd292a8106c333c8a",
-        "authors": [
-          "Abdulaziz M. Alanazi",
-          "Gitartha Kalita",
-          "Pankaj Jyoti Mahanta",
-          "Manjil P. Saikia"
-        ],
-        "locator": "Section 10, p. 19, Conjecture 10.3, the Convention (BW) sentence referring to inequality (1.16) on p. 5.",
-        "prior_credit": "Alanazi, Kalita, Mahanta, and Saikia state the exact range as a conjecture. Section 10 reports numerical verification through weight four hundred. Remark 10.6 derives the inequality in Convention (BW) for all sufficiently large n from the asymptotic main terms, leaving the explicit cutoff open in arXiv v1. Theorem 1.13 proves (1.16) for weights of at least three under Convention (A)."
-      },
       "reading": {
         "en": {
           "statement": "Let $p_{ou}^{ed,\\mathrm{BW}}(n)$ count partitions of $n$ into odd parts below distinct even parts, and let $p_{ed}^{ou,\\mathrm{BW}}(n)$ count partitions of $n$ into distinct even parts below odd parts. Show that for $n=23$ and for every $n\\ge 25$,\n$$\np_{ou}^{ed,\\mathrm{BW}}(n)>2p_{ed}^{ou,\\mathrm{BW}}(n).\n$$",
@@ -38,7 +23,46 @@
           "title": "Alanazi 等人猜想 10.3 的约定 (BW) 条款",
           "value": "该猜想给出约定 (BW) 下严格两倍比较的具体范围，其中包括孤立的权重 23。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "按非增顺序独立枚举得到两族基数，先列奇数在下、再列偶数在下。权重 22 为 (230, 118)，23 为 (266, 132)，24 为 (320, 161)，25 为 (371, 178)。严格不等式在 23 和 25 成立，22 和 24 落在目标范围之外。原文只约束给出的权重，25 以上包含两种奇偶性。",
+        "correspondence": {
+          "conclusion": "英中显示公式逐字符一致。奇数在下的计数严格大于偶数在下的计数的两倍。Lean 把乘二后的偶数在下计数置于小于号左边，并把奇数在下计数置于右边。",
+          "correspondence": "实际提交请求与同版 registered-context.json 的题名、题面、假设、出处、双语字段、引文、目标登记与 Lean 文本逐字段相符。原 README.md 开头的英文题名、题面、假设及出处逐字相符。Target.lean 与两份 JSON 中的 leanStatement 逐字节相同，SHA-256 与 review.json 一致。review.json 的题号、管理 ID、修订号与登记及 publicationUrl 中的源修订绑定相符。",
+          "definitions": "两种计数的基本对象都是正整数部件多重集。第一个谓词要求奇数严格低于偶数，第二个要求偶数严格低于奇数。两个谓词都只对偶数过滤结果施加 Nodup，奇数可以重复，1 是可用的正奇数。跨块条件为全称式，因此允许一块为空。",
+          "hypotheses": "冻结英文的 for n=23 and for every n≥25 与中文的 n=23 或 n≥25 表达相同的逐权重范围。Lean 对自然数全称量化，以等于 23 或大于等于 25 为逐权重前提，并在两个子类型中落实约定 (BW)。",
+          "reviewer": "site-review-9PQ9wDD49SE6c8WSTVJXZeTzOyhsG5bvudf01iMcLtg",
+          "scope": "六条引文中，第 19 页一条标为 original-conjecture，origin 列四位作者与 2026 年，目标登记为 open-question。其余五条提供下列数学背景及已知结果。\n\n原猜想及四位作者的原始署名。Abdulaziz M. Alanazi, Gitartha Kalita, Pankaj Jyoti Mahanta, and Manjil P. Saikia, Inequalities and Parity Biases involving Partitions with Parts Separated by Parity, arXiv:2611.38934v1 (28 November 2026), DOI 10.48550/arXiv.2611.38934. Section 10, p. 19, Conjecture 10.3, the Convention (BW) sentence referring to inequality (1.16) on p. 5.\nAbdulaziz M. Alanazi、Gitartha Kalita、Pankaj Jyoti Mahanta、Manjil P. Saikia，《Inequalities and Parity Biases involving Partitions with Parts Separated by Parity》，arXiv:2611.38934v1（2026 年 11 月 28 日），DOI 10.48550/arXiv.2611.38934。第 10 节第 19 页，猜想 10.3 中引用第 5 页式 (1.16) 的约定 (BW) 条款。\nhttps://arxiv.org/pdf/2611.38934v1#page=19\n\n分拆族、基数记号和约定 (BW) 的定义依据。Abdulaziz M. Alanazi, Gitartha Kalita, Pankaj Jyoti Mahanta, and Manjil P. Saikia, Inequalities and Parity Biases involving Partitions with Parts Separated by Parity, arXiv:2611.38934v1 (28 November 2026), DOI 10.48550/arXiv.2611.38934. Section 1, pp. 1–2, the eight families, their counting functions, and the definition of Convention (BW).\nAbdulaziz M. Alanazi、Gitartha Kalita、Pankaj Jyoti Mahanta、Manjil P. Saikia，《Inequalities and Parity Biases involving Partitions with Parts Separated by Parity》，arXiv:2611.38934v1（2026 年 11 月 28 日），DOI 10.48550/arXiv.2611.38934。第 1 节第 1–2 页，八族分拆、计数记号及约定 (BW) 的定义。\nhttps://arxiv.org/pdf/2611.38934v1#page=1\n\n普通计数与非单位子族的区分。Abdulaziz M. Alanazi, Gitartha Kalita, Pankaj Jyoti Mahanta, and Manjil P. Saikia, Inequalities and Parity Biases involving Partitions with Parts Separated by Parity, arXiv:2611.38934v1 (28 November 2026), DOI 10.48550/arXiv.2611.38934. Section 1, p. 3, the paragraph defining the non-unitary subfamilies and distinguishing q from p.\nAbdulaziz M. Alanazi、Gitartha Kalita、Pankaj Jyoti Mahanta、Manjil P. Saikia，《Inequalities and Parity Biases involving Partitions with Parts Separated by Parity》，arXiv:2611.38934v1（2026 年 11 月 28 日），DOI 10.48550/arXiv.2611.38934。第 1 节第 3 页，非单位分拆子族的定义及 q 与 p 的区别。\nhttps://arxiv.org/pdf/2611.38934v1#page=3\n\n式 (1.16) 及 (A) 下的已证范围。Abdulaziz M. Alanazi, Gitartha Kalita, Pankaj Jyoti Mahanta, and Manjil P. Saikia, Inequalities and Parity Biases involving Partitions with Parts Separated by Parity, arXiv:2611.38934v1 (28 November 2026), DOI 10.48550/arXiv.2611.38934. Theorem 1.13, p. 5, inequality (1.16) and its proved range under Convention (A).\nAbdulaziz M. Alanazi、Gitartha Kalita、Pankaj Jyoti Mahanta、Manjil P. Saikia，《Inequalities and Parity Biases involving Partitions with Parts Separated by Parity》，arXiv:2611.38934v1（2026 年 11 月 28 日），DOI 10.48550/arXiv.2611.38934。第 5 页定理 1.13，式 (1.16) 及约定 (A) 下已证的范围。\nhttps://arxiv.org/pdf/2611.38934v1#page=5\n\n有限权重的数值支撑。Abdulaziz M. Alanazi, Gitartha Kalita, Pankaj Jyoti Mahanta, and Manjil P. Saikia, Inequalities and Parity Biases involving Partitions with Parts Separated by Parity, arXiv:2611.38934v1 (28 November 2026), DOI 10.48550/arXiv.2611.38934. Section 10, page 18, opening paragraph reporting numerical verification through weight four hundred.\nAbdulaziz M. Alanazi、Gitartha Kalita、Pankaj Jyoti Mahanta、Manjil P. Saikia，《Inequalities and Parity Biases involving Partitions with Parts Separated by Parity》，arXiv:2611.38934v1（2026 年 11 月 28 日），DOI 10.48550/arXiv.2611.38934。第 10 节第 18 页开头，报告截至权重四百的数值验证。\nhttps://arxiv.org/pdf/2611.38934v1#page=18\n\n(BW) 下充分大权重的渐近支撑。Abdulaziz M. Alanazi, Gitartha Kalita, Pankaj Jyoti Mahanta, and Manjil P. Saikia, Inequalities and Parity Biases involving Partitions with Parts Separated by Parity, arXiv:2611.38934v1 (28 November 2026), DOI 10.48550/arXiv.2611.38934. Remark 10.6, p. 20, the asymptotic ratio and the sufficiently-large-n result under Convention (BW).\nAbdulaziz M. Alanazi、Gitartha Kalita、Pankaj Jyoti Mahanta、Manjil P. Saikia，《Inequalities and Parity Biases involving Partitions with Parts Separated by Parity》，arXiv:2611.38934v1（2026 年 11 月 28 日），DOI 10.48550/arXiv.2611.38934。第 20 页注 10.6，约定 (BW) 下的渐近比值及充分大 n 的结论。\nhttps://arxiv.org/pdf/2611.38934v1#page=20",
+          "source_statement": "冻结英文全文\n\nAlanazi et al., Conjecture 10.3 in Convention (BW)\n\nLet $p_{ou}^{ed,\\mathrm{BW}}(n)$ count partitions of $n$ into odd parts below distinct even parts, and let $p_{ed}^{ou,\\mathrm{BW}}(n)$ count partitions of $n$ into distinct even parts below odd parts. Show that for $n=23$ and for every $n\\ge 25$,\n$$\np_{ou}^{ed,\\mathrm{BW}}(n)>2p_{ed}^{ou,\\mathrm{BW}}(n).\n$$\n\nA partition of $n$ is a multiset of positive integers summing to $n$. Every lower part is strictly smaller than every upper part. Either block may be empty under Convention (BW). In both families, odd parts may repeat and the part $1$ is allowed.\n\nAbdulaziz M. Alanazi, Gitartha Kalita, Pankaj Jyoti Mahanta, and Manjil P. Saikia, Inequalities and Parity Biases involving Partitions with Parts Separated by Parity, arXiv:2611.38934v1 (28 November 2026), DOI 10.48550/arXiv.2611.38934. Section 10, p. 19, Conjecture 10.3, the Convention (BW) sentence referring to inequality (1.16) on p. 5.\n\n冻结中文全文\n\nAlanazi 等人猜想 10.3 的约定 (BW) 条款\n\n设 $p_{ou}^{ed,\\mathrm{BW}}(n)$ 统计奇数部件在下、互异偶数部件在上的 $n$ 的分拆，设 $p_{ed}^{ou,\\mathrm{BW}}(n)$ 统计互异偶数部件在下、奇数部件在上的 $n$ 的分拆。证明当 $n=23$ 或 $n\\ge 25$ 时，\n$$\np_{ou}^{ed,\\mathrm{BW}}(n)>2p_{ed}^{ou,\\mathrm{BW}}(n).\n$$\n\n整数 $n$ 的分拆是总和为 $n$ 的正整数部件多重集。每个下块部件都严格小于每个上块部件。按约定 (BW)，任一块均可为空。两族的奇数部件均可重复，并允许部件 $1$。\n\nAbdulaziz M. Alanazi、Gitartha Kalita、Pankaj Jyoti Mahanta、Manjil P. Saikia，《Inequalities and Parity Biases involving Partitions with Parts Separated by Parity》，arXiv:2611.38934v1（2026 年 11 月 28 日），DOI 10.48550/arXiv.2611.38934。第 10 节第 19 页，猜想 10.3 中引用第 5 页式 (1.16) 的约定 (BW) 条款。\n\n固定原文第 19 页猜想 10.3 的 (BW) 句逐字为“In Convention (BW), inequality (1.16) holds for n = 23 and for all n ≥ 25.” https://arxiv.org/pdf/2611.38934v1#page=19"
+        },
+        "dependencies": "形成目标依赖 Mathlib 的 Partition.Basic 与 Cardinal.Finite，以及 Target.lean 内的两个分拆族谓词。来源对应关系依赖第 1–3 页的族、约定和计数定义，第 5 页式 (1.16)，以及第 19 页猜想 10.3 明载的精确范围。数值及渐近结果提供题史。第 18 页引入精确范围时写道“Both inequalities below hold for all\nsufficiently large n (see Proposition 10.5 and Remark 10.6), so the content of the conjecture\nis the explicit range of validity.”。每个固定权重的有限枚举可检验当次比较，原目标保留对所有合格权重的全称量词。",
+        "domains": "权重及计数均在自然数上。每个分拆中的部件是正整数，部件和为权重。无序多重集与原文非增序列按排序双射。固定 n 后部件和重数都有有限界，故 Nat.card 的两个子类型都有限。wishpool_target_prop 绑定全部数学参数并形成闭合的 Prop。",
+        "evidence": {
+          "audit_sha256": "23451ced5fe2b3f16106cf5afa8f2182a078b560cfd8563f2ed25b185d6d8805",
+          "owner_pull_request": 1,
+          "proposal_sha256": "97c6e3fd42c3e93fa48456e31587b374374d7fd888a5e568c028e16e0d9312eb"
+        },
+        "nonvacuity": "23 实现相等分支，25 实现下界分支。每个正权重都可用全 1 分拆见证两族非空。权重 23 的 20 + 1 + 1 + 1 见证奇数在下的混合分拆，21 + 2 见证偶数在下的混合分拆。",
+        "preparer": "site-publication-0af6c7659491e3bb9251aa38eacf23e8da73b0bf",
+        "reviewer": "site-review-9PQ9wDD49SE6c8WSTVJXZeTzOyhsG5bvudf01iMcLtg",
+        "source_sha256": "25547de3caa285ce15de1e351acd260383501c249f91dd7fd292a8106c333c8a",
+        "target_digest": "8be1e0004fbda62902f8345c2683c98dac9a6e01bcd91bf3d053eae347263b41"
+      },
+      "source": {
+        "authors": [
+          "Abdulaziz M. Alanazi",
+          "Gitartha Kalita",
+          "Pankaj Jyoti Mahanta",
+          "Manjil P. Saikia"
+        ],
+        "locator": "Section 10, p. 19, Conjecture 10.3, the Convention (BW) sentence referring to inequality (1.16) on p. 5.",
+        "path": "README.md",
+        "prior_credit": "Alanazi, Kalita, Mahanta, and Saikia state the exact range as a conjecture. Section 10 reports numerical verification through weight four hundred. Remark 10.6 derives the inequality in Convention (BW) for all sufficiently large n from the asymptotic main terms, leaving the explicit cutoff open in arXiv v1. Theorem 1.13 proves (1.16) for weights of at least three under Convention (A).",
+        "revision": "0af6c7659491e3bb9251aa38eacf23e8da73b0bf",
+        "sha256": "25547de3caa285ce15de1e351acd260383501c249f91dd7fd292a8106c333c8a"
+      },
+      "state": "ready",
+      "target_digest": "8be1e0004fbda62902f8345c2683c98dac9a6e01bcd91bf3d053eae347263b41"
     }
   }
 }
