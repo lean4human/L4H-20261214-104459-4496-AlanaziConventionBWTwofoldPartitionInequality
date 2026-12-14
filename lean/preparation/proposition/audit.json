@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "该条款覆盖 23、25、26 及更大权重。24 位于两个范围之间，22 位于两者之前，这两个权重都不受目标约束。",
+      "clause": "original-conjecture-source",
+      "conclusion": "猜想引用式 (1.16) 的两族和严格倍数方向。Lean 的小于号左侧是偶数在下那一族的两倍，右侧是奇数在下那一族。",
+      "definitions": "第 1 节把下标解释为下块、上标解释为上块。这里的两个下标分别是 ou 和 ed，两边偶数部件互异、奇数部件可重复。",
+      "dependencies": "第 19 页给权重，第 5 页式 (1.16) 给比较式，第 1–2 页给分拆族及 (BW) 约定。第 3 页提供普通计数 p 与非单位计数 q 的区别。",
+      "hypotheses": "第 19 页原句明确使用约定 (BW)。该约定允许纯奇数分拆和纯互异偶数分拆，两族都保留这种边界情形。",
+      "nonvacuity": "独立按非增顺序枚举四个权重的正整数分拆，23 的两族大小分别为 266 和 132，孤立权重的比较为 266 > 264。",
+      "quantifiers": "第 19 页的 for all 覆盖每个符合范围的自然数，23 是单列权重。Lean 将两者放入同一个全称量词下的析取条件。",
+      "scope_and_credit": "第 19 页固定原文逐字为“In Convention (BW), inequality (1.16) holds for n = 23 and for all n ≥ 25.”。四位具名作者的署名、登记作者及唯一 original-conjecture 引文的 origin 一致。该条款以 open-question 登记。https://arxiv.org/pdf/2611.38934v1#page=19",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正权重排除空多重集，但允许空的奇数块或偶数块。权重零的唯一空分拆属于底层表示的边界，目标的权重条件排除零。",
+      "clause": "positive-parts-and-weight",
+      "conclusion": "每个符合该族条件的正整数分拆贡献一次。重排同一批部件只会产生同一个多重集。",
+      "definitions": "论文用非增序列表示分拆。正整数部件的多重集按非增顺序排列后得到唯一序列，故两种表示逐对象对应。",
+      "dependencies": "Mathlib 的 Partition.Basic 提供 Nat.Partition。固定原文第 1 页写作“A partition of n is a non-increasing sequence λ = (λ1 , λ2 , . . . , λk ) such that\n                                                                                                                k\n                                                                                                                X\n                                                                          λ1 ≥ λ2 ≥ · · · ≥ λk          and           λi = n.\n                                                                                                                i=1”，并列出含 1 和重复部件的分拆示例。",
+      "hypotheses": "Nat.Partition n 已要求部件为正且总和为 n。这些条件适用于两族中的每个分拆，并排除零部件。",
+      "nonvacuity": "对任何目标范围内的 n，n 个 1 组成的多重集总和确为 n，并同时属于两族，故两个被计数子类型都有元素。",
+      "quantifiers": "目标先任取自然数权重 n，两次计数都在同一个 Nat.Partition n 上取子类型。",
+      "scope_and_credit": "第 1 节第 1–2 页作为分拆族和记号的定义引文，对应两种表示的等价含义。https://arxiv.org/pdf/2611.38934v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "纯奇数分拆的偶数过滤结果为空。纯偶数分拆仍须偶数互异。两种情况下的跨块全称条件都因缺少一类部件而成立。",
+      "clause": "odd-below-distinct-even",
+      "conclusion": "奇数在下的整个子类型由 Nat.card 计数，所得自然数对应论文中不乘倍数的左侧计数。",
+      "definitions": "下标 ou 表示下块奇数可重复，上标 ed 表示上块偶数互异。对偶数过滤结果要求 Nodup 恰好落实 ed。",
+      "dependencies": "第 1 节的记号规则逐字为“The symbols wz and yx are each formed with first letter either\n                                           e or o (denoting even or odd parts) and second letter either u or d (denoting unrestricted or\n                                           distinct parts). The parts represented by the subscript are assumed to lie below the parts\n                                           represented by the superscript.”。Mathlib 的多重集过滤保留重数，因而偶数重复能由 Nodup 检出。",
+      "hypotheses": "部件取自给定的正整数分拆。奇数对应除以二余一，偶数对应余零。偶数互异条件与跨块次序同时成立才计入。",
+      "nonvacuity": "权重 23 的分拆 20 + 1 + 1 + 1 属于本族。它同时检验含 1、奇数重复、两类同时出现和奇数严格在下。",
+      "quantifiers": "第一个谓词检查分拆中每一对奇数部件与偶数部件。每个奇数部件都要小于每个偶数部件。",
+      "scope_and_credit": "英中冻结题面首句各自首先定义这一族。其数学出处是第 1 节，作为定义引文随第 19 页的原猜想登记。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "如果某个计入本族的分拆含有 1，任何正偶数都无法在它下方，因而这个分拆只能属于纯奇数情形。",
+      "clause": "distinct-even-below-odd",
+      "conclusion": "第二个子类型的自然数基数对应论文右侧计数，目标在进行严格比较前把这一基数乘二。",
+      "definitions": "下标 ed 给出互异偶数下块，上标 ou 给出可重复奇数上块。偶数过滤仍然使用同一个互异条件。",
+      "dependencies": "第 1 节给出下标和上标的块序，并把计数记号定义为族的基数。固定原文写道“The corresponding cardinalities are denoted by pwz\n                                                                                            yx (n). Collectively we call all such partitions\n                                           partitions with parts separated by parity.”。",
+      "hypotheses": "偶数的互异性独立于跨块次序和块的非空性。上块奇数的重数保持自由，部件还须满足分拆本身的正性与重量。",
+      "nonvacuity": "权重 23 的分拆 21 + 2 属于本族。偶数 2 在奇数 21 下方，并满足偶数互异要求。",
+      "quantifiers": "第二个谓词逐一检验每个偶数部件与每个奇数部件。偶数必须小于所有出现的奇数部件。",
+      "scope_and_credit": "英中冻结题面首句各自接着定义这一族。它与前一族共用论文第 1 节的记号规则，交换上下块便产生不同的混合分拆。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当两块都出现时，下块最大值须严格低于上块最小值。仅有一块时没有需要比较的异奇偶部件对。",
+      "clause": "strict-separation",
+      "conclusion": "每一个计入的混合分拆都满足全对严格顺序。只要有一对部件次序反向，该分拆就被相应谓词排除。",
+      "definitions": "严格小于号表达下块整体位于上块之下。部件先由模二余数归入相应的块，再接受该方向的不等式检查。",
+      "dependencies": "第 1 页规定下标所表示的部件小于上标所表示的部件。Lean 用自然数上的严格次序直接检查每一对。",
+      "hypotheses": "这项假设作用于属于该分拆且奇偶相反的部件对。同一块内对重复的限制来自偶数过滤后的 Nodup。",
+      "nonvacuity": "权重 23 的 20 + 1 + 1 + 1 只满足奇数在下，21 + 2 只满足偶数在下。这两例验证了两个方向的区别。",
+      "quantifiers": "两个定义均对各块中的所有部件成对量化。奇数在下时逐对用奇数小于偶数，偶数在下时逐对用偶数小于奇数。",
+      "scope_and_credit": "中英文假设都明确要求每个下块部件严格小于每个上块部件，沿用论文第 1 节的奇偶分离定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "纯奇数例子是权重 23 的单部件 23。纯偶数例子是权重 26 的 24 + 2。两个例子都属于两族。",
+      "clause": "empty-parity-blocks",
+      "conclusion": "纯奇数分拆和纯互异偶数分拆在两族中都计数。偶数过滤后的 Nodup 仍可排除有重复部件的纯偶数分拆。",
+      "definitions": "约定 (BW) 把只含某一类部件的分拆纳入。纯奇数部件可重复，纯偶数部件仍须互异。",
+      "dependencies": "第 2 页的 (BW) 定义逐字为“Convention (BW) (Ballantine–Welch [BW25]): partitions all of whose parts are of\n                                                        wz\n       type wz, or all of type yx, are included in Pyx     (n).”。该页同时说明约定 (A) 对这两种下标要求下块非空。",
+      "hypotheses": "两个谓词都通过偶数过滤及成对次序描述成员资格。各自允许任一块为空，同时保留正整数分拆的总和条件。",
+      "nonvacuity": "对任意目标权重，全部由 1 组成的分拆验证了两族可同时含有纯奇数分拆。偶权重 26 也给出纯互异偶数的实例。",
+      "quantifiers": "块序是对异奇偶部件对的全称命题。任一块为空时，两个谓词的成对判断都没有需要满足的实例。",
+      "scope_and_credit": "与 (A) 相比，(BW) 的左侧增加纯互异偶数分拆数，右侧基数增加纯奇数分拆数。因此第 5 页的 (A) 定理范围依赖原约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "23 个 1 组成的分拆属于两族，20 + 1 + 1 + 1 只属于奇数在下这一族。前者满足两种块序，后者的 1 阻止偶数在下。",
+      "clause": "odd-repetition-and-unit-part",
+      "conclusion": "两个基数都会纳入合法的含 1 分拆和重复奇数分拆。多重集保留 1 出现的次数，并用这些次数确定分拆总和。",
+      "definitions": "字母 u 表示奇数部件 unrestricted。普通计数 p 使用分拆族 P，非单位计数 q 使用只含无 1 分拆的子族 Q。",
+      "dependencies": "第 3 页逐字区分 p 与 q 的定义“For our second family of results we consider the non-unitary versions of these partitions,\nthat is, partitions in which parts equal to 1 are not allowed. We denote by Qwz\n                                                                              yx (n) the subset\n     wz                                                   wz\nof Pyx (n) consisting of the non-unitary partitions, by qyx (n) the corresponding cardinalities,\nand we retain the two conventions mentioned above.”。第 1 页的分拆例子也列出了重复出现的 1。",
+      "hypotheses": "自然数 1 是正奇数，因此可以出现在底层分拆。它和一切奇数部件一样参加相应的跨块顺序检查。",
+      "nonvacuity": "权重 25 的分拆 9 + 9 + 7 不含 1 且含重复奇数，两族均计入。全由 1 组成的分拆进一步验证单位部件也允许重复。",
+      "quantifiers": "对于分拆中所有部件，互异检查只施加在偶数过滤结果上。对偶奇部件对的顺序条件照常进行。",
+      "scope_and_credit": "第 3 页的参考条目专门解释为何这里使用普通计数。猜想 10.3 第一句另有使用 q 的比较及偶权重范围，第二句的 (BW) 条款独立指定 p 的比较。https://arxiv.org/pdf/2611.38934v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "独立枚举得到 22 时 230 ≤ 236，23 时 266 > 264，24 时 320 ≤ 322，25 时 371 > 356。22 和 24 都在前提之外。",
+      "clause": "weight-range",
+      "conclusion": "每个处于范围内的权重各自满足严格两倍不等式，其中包含 25 这样的奇权重和 26 这样的偶权重。",
+      "definitions": "析取的第一个分支是自然数相等，第二个分支是自然数的不严格次序。25 ≤ n 对应题面里的 n≥25。",
+      "dependencies": "第 18 页在第 10 节开头报告“We close with some conjectures suggested by numerical data. All of the statements below\nhave been verified for n ≤ 400.”。固定原文第 19 页第二句给出的全范围与原回执的逐权重边界核验相符。",
+      "hypotheses": "满足其中一个权重分支即可应用目标，没有附加的奇偶限制。两族依照定义在同一权重上计算。",
+      "nonvacuity": "23 和 25 各自使一个不同的析取分支成立。两处均有可枚举的非空分拆族，因此两个分支都产生具体比较。",
+      "quantifiers": "自然数上的全称量词配合析取前提，逐一覆盖孤立权重 23 和从 25 起的每个整数权重。",
+      "scope_and_credit": "有限数值验证覆盖所声明范围内不超过 400 的权重。第 20 页注 10.6 给出充分大权重的结论，论文所列明确范围依第 19 页原猜想登记。https://arxiv.org/pdf/2611.38934v1#page=18",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在门槛 25，左族为 371，右族为 178，两倍右族为 356。等号会使严格比较失败，因此不等式方向和严格性都有意义。",
+      "clause": "strict-factor-two",
+      "conclusion": "原式写为奇数在下的计数严格大于偶数在下计数的两倍，Lean 将两边交换后用严格小于表达同一比较。",
+      "definitions": "Nat.card 取满足对应谓词的分拆子类型的基数。偶数在下的族乘自然数二，奇数在下的族保持原基数。",
+      "dependencies": "第 5 页定理 1.13 与式 (1.16) 固定文本为“Theorem 1.13. In Convention (A), for all n ≥ 3 we have\n                                      ped          ou\n                                       ou (n) > 2 ped (n).                              (1.16)”。Mathlib 的 Cardinal.Finite 提供目标使用的自然数基数记号。",
+      "hypotheses": "两族都采用约定 (BW) 与普通计数 p。约定和权重共同决定这条比较的适用范围。",
+      "nonvacuity": "每个固定权重的每个正部件至多等于权重，部件个数亦至多等于权重。两族有限且都有全 1 分拆，因此基数表示实际的正整数计数。",
+      "quantifiers": "不等式位于权重全称量词和权重条件之后。两个基数都以同一个自然数 n 为参数。",
+      "scope_and_credit": "第 5 页定理 1.13 在 (A) 下证明 n≥3 的对应不等式。第 20 页注 10.6 由渐近主项得到 (BW) 下两族基数之比渐近于 (3^(1/4)/√2)n^(1/4)，并明示“so that (1.16) holds in Convention (BW) for all sufficiently large n. Since these arguments are\nnot effective, they do not give the ranges stated in Conjecture 10.3.” https://arxiv.org/pdf/2611.38934v1#page=20",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "97c6e3fd42c3e93fa48456e31587b374374d7fd888a5e568c028e16e0d9312eb",
+  "repository": "lean4human/L4H-20261214-104459-4496-AlanaziConventionBWTwofoldPartitionInequality",
+  "reviewer_operation": "site-review-9PQ9wDD49SE6c8WSTVJXZeTzOyhsG5bvudf01iMcLtg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核对 arXiv:2611.38934v1 PDF 首页的作者、题名、版本和日期，并把 PDF 与固定文本的 SHA-256 对照前次回执。第 19 页的 (BW) 句连同第 5 页式 (1.16)、第 1–2 页的两族和 (BW) 约定、第 3 页的 p 与 q 区分，足以确定完整命题，涵盖部件正性、总和、重数、严格块序、空块、允许部件 1、权重范围和严格因子二。冻结英文和中文题面以及两套假设逐项表达这些条件。第 18 页的数值核验有有限上界，第 20 页的渐近结果给出充分大权重，第 5 页的定理使用 (A)。原论文第 5–6 页在 AI disclosure 中说明 Claude 参与数值核对与第 10 节起草，四位作者的论文署名保留为原猜想出处。固定文摘分别写作“Claude computed all of the counting functions considered\n       here (up to n = 400), checked every stated inequality, bound and table of small values\n       against these data”和“Claude assisted with the exposition, drafted the remarks and conjectures\n         in Section 10”。核对覆盖了提出、定义、同式已证范围、数值证据与渐近证据各自的引文用途。",
+  "source_digest": "25547de3caa285ce15de1e351acd260383501c249f91dd7fd292a8106c333c8a",
+  "target_id": "proposition"
+}
