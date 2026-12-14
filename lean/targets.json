@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-104459-4496-AlanaziConventionBWTwofoldPartitionInequality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8be1e0004fbda62902f8345c2683c98dac9a6e01bcd91bf3d053eae347263b41",
+      "source": {
+        "revision": "0af6c7659491e3bb9251aa38eacf23e8da73b0bf",
+        "path": "README.md",
+        "sha256": "25547de3caa285ce15de1e351acd260383501c249f91dd7fd292a8106c333c8a",
+        "authors": [
+          "Abdulaziz M. Alanazi",
+          "Gitartha Kalita",
+          "Pankaj Jyoti Mahanta",
+          "Manjil P. Saikia"
+        ],
+        "locator": "Section 10, p. 19, Conjecture 10.3, the Convention (BW) sentence referring to inequality (1.16) on p. 5.",
+        "prior_credit": "Alanazi, Kalita, Mahanta, and Saikia state the exact range as a conjecture. Section 10 reports numerical verification through weight four hundred. Remark 10.6 derives the inequality in Convention (BW) for all sufficiently large n from the asymptotic main terms, leaving the explicit cutoff open in arXiv v1. Theorem 1.13 proves (1.16) for weights of at least three under Convention (A)."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $p_{ou}^{ed,\\mathrm{BW}}(n)$ count partitions of $n$ into odd parts below distinct even parts, and let $p_{ed}^{ou,\\mathrm{BW}}(n)$ count partitions of $n$ into distinct even parts below odd parts. Show that for $n=23$ and for every $n\\ge 25$,\n$$\np_{ou}^{ed,\\mathrm{BW}}(n)>2p_{ed}^{ou,\\mathrm{BW}}(n).\n$$",
+          "title": "Alanazi et al., Conjecture 10.3 in Convention (BW)",
+          "value": "The conjecture specifies an explicit range for the strict factor-of-two comparison under Convention (BW), including the isolated weight 23."
+        },
+        "zh": {
+          "statement": "设 $p_{ou}^{ed,\\mathrm{BW}}(n)$ 统计奇数部件在下、互异偶数部件在上的 $n$ 的分拆，设 $p_{ed}^{ou,\\mathrm{BW}}(n)$ 统计互异偶数部件在下、奇数部件在上的 $n$ 的分拆。证明当 $n=23$ 或 $n\\ge 25$ 时，\n$$\np_{ou}^{ed,\\mathrm{BW}}(n)>2p_{ed}^{ou,\\mathrm{BW}}(n).\n$$",
+          "title": "Alanazi 等人猜想 10.3 的约定 (BW) 条款",
+          "value": "该猜想给出约定 (BW) 下严格两倍比较的具体范围，其中包括孤立的权重 23。"
+        }
+      }
+    }
+  }
 }
